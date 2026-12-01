@@ -1124,8 +1124,7 @@ function submitRecord(){
     createdAt: now.toISOString(),
     signedAt: now.toISOString(),
     name: draft.name.trim(),
-    var bd2 = (draft.birth||"").replace(/[^0-9]/g,"");
-    birth: bd2.length===8 ? (bd2.slice(0,4)+"-"+bd2.slice(4,6)+"-"+bd2.slice(6,8)) : draft.birth,
+    birth: (function(){ var b=(draft.birth||"").replace(/[^0-9]/g,""); return b.length===8 ? (b.slice(0,4)+"-"+b.slice(4,6)+"-"+b.slice(6,8)) : draft.birth; })(),
     phone: draft.phone.trim(),
     gender: draft.gender,
     address: draft.address.trim(),
