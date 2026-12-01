@@ -41,7 +41,7 @@ h1,h2,h3,p{margin:0}
 .topbar h1{flex:1;text-align:center;font-size:17px;font-weight:700;letter-spacing:-.02em}
 .icon-btn{
   width:44px;height:44px;display:grid;place-items:center;border-radius:12px;
-  font-size:20px;line-height:1;color:#4A3B34;
+  font-size:20px;line-height:1;color:#5B4B44;
 }
 .icon-btn:active{background:#F1E7DE}
 .icon-btn[hidden]{display:none}
@@ -160,7 +160,7 @@ textarea.input{height:auto;min-height:64px;padding:11px 13px;line-height:1.5;res
 }
 .check.on{background:var(--accent);border-color:var(--accent)}
 .agree-all .txt{font-size:14.5px;font-weight:700;letter-spacing:-.01em}
-.agree-all .sub{font-size:11.5px;font-weight:500;color:var(--sub);margin-top:1px}
+.agree-all .sub{display:block;font-size:11.5px;font-weight:500;color:var(--sub);margin-top:1px}
 .consent{
   display:flex;gap:11px;padding:12px 2px;border-top:1px solid #F2EAE3;align-items:flex-start;
   width:100%;text-align:left;font-family:inherit;color:inherit;
@@ -307,10 +307,10 @@ textarea.input{height:auto;min-height:64px;padding:11px 13px;line-height:1.5;res
   flex:0 0 40px;width:40px;height:40px;border-radius:12px;background:var(--accent-soft);
   display:grid;place-items:center;font-size:15px;font-weight:800;color:#93562B;
 }
-.rec .body{flex:1;min-width:0}
-.rec .nm{font-size:14.5px;font-weight:700;letter-spacing:-.01em;display:flex;align-items:center;gap:6px}
+.rec .body{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:1px}
+.rec .nm{font-size:14.5px;font-weight:700;letter-spacing:-.01em;display:flex;align-items:center;gap:6px;max-width:100%}
 .rec .lockdot{font-size:10px;font-weight:700;color:var(--green);background:var(--green-soft);border-radius:5px;padding:1px 5px}
-.rec .meta{font-size:11.5px;color:var(--sub);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rec .meta{font-size:11.5px;color:var(--sub);margin-top:2px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .rec .no{font-size:10.5px;color:var(--mute);margin-top:2px;letter-spacing:.01em}
 .rec .go{color:#CFBFAF;font-size:16px}
 .empty{
@@ -687,7 +687,7 @@ function fieldHTML(opts){
     + (opts.autocomplete?' autocomplete="'+opts.autocomplete+'"':'')
     + '>';
   return '<label class="field" for="'+id+'"><span class="flabel">'+opts.label
-    + (opts.req?' <em>*</em>':'') + (opts.opt?'<span class="flabel-opt">선택</span>':'')
+    + (opts.req?' <em>*</em>':'') + (opts.opt?'<span class="flabel-opt"> (선택)</span>':'')
     + '</span>'+input+'</label>';
 }
 
@@ -788,13 +788,13 @@ function step3HTML(){
   var h = '<div class="view">'
     + '<section class="card">'
       + '<h2 class="card-title">[서식 제1호] 문신행위 동의서 <span class="tag">5개 항목</span></h2>'
-      + '<button type="button" class="agree-all" id="agreeAll">'
-        + '<span class="check'+(all?" on":"")+'" id="agreeAllCheck">'+(all?"✓":"")+'</span>'
+      + '<button type="button" class="agree-all" id="agreeAll" aria-label="전체 동의">'
+        + '<span class="check'+(all?" on":"")+'" id="agreeAllCheck" aria-hidden="true">'+(all?"✓":"")+'</span>'
         + '<span><span class="txt">전체 동의</span><span class="sub">아래 5개 항목에 모두 동의합니다</span></span>'
       + '</button>'
       + CONSENTS.map(function(t,i){
           return '<button type="button" class="consent" data-ci="'+i+'">'
-            + '<span class="check'+(draft.consents[i]?" on":"")+'">'+(draft.consents[i]?"✓":"")+'</span>'
+            + '<span class="check'+(draft.consents[i]?" on":"")+'" aria-hidden="true">'+(draft.consents[i]?"✓":"")+'</span>'
             + '<span class="ctext"><b>'+(i+1)+'.</b> '+esc(t)+'</span>'
           + '</button>';
         }).join("")
