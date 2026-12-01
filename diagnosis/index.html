@@ -65,10 +65,10 @@ img{display:block}
 .hero h1{
   margin:12px 0 12px;font-size:31px;line-height:1.3;letter-spacing:-1.1px;font-weight:800;color:var(--ink);
 }
-.hero h1 em{font-style:normal;color:var(--wine);position:relative;white-space:nowrap}
-.hero h1 em::after{
-  content:"";position:absolute;left:0;right:0;bottom:2px;height:6px;border-radius:3px;
-  background:linear-gradient(90deg,rgba(217,180,143,.45),rgba(200,155,155,.18));z-index:-1;
+.hero h1 em{
+  font-style:normal;color:var(--wine);white-space:nowrap;
+  background:linear-gradient(180deg,rgba(255,244,241,0) 64%,rgba(217,180,143,.34) 64%);
+  box-decoration-break:clone;-webkit-box-decoration-break:clone;padding:0 2px;
 }
 .lede{font-size:13px;line-height:1.7;color:var(--muted);margin:0}
 .cta{
@@ -92,9 +92,9 @@ img{display:block}
   box-shadow:0 2px 8px rgba(123,45,67,.03);
 }
 .mcard:active{background:var(--wine-soft)}
-.mcard .no{font-size:10px;font-weight:800;letter-spacing:1.2px;color:var(--rose)}
-.mcard .nm{font-size:13px;font-weight:800;letter-spacing:-.4px;margin-top:6px;color:var(--ink)}
-.mcard .ds{font-size:10px;color:var(--muted);margin-top:3px;line-height:1.35}
+.mcard .no{display:block;font-size:10px;font-weight:800;letter-spacing:1.2px;color:var(--rose)}
+.mcard .nm{display:block;font-size:13px;font-weight:800;letter-spacing:-.4px;margin-top:6px;color:var(--ink)}
+.mcard .ds{display:block;font-size:10px;color:var(--muted);margin-top:3px;line-height:1.35}
 /* ---------- section ---------- */
 .sec{padding:30px 20px 0}
 .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-bottom:13px}
@@ -152,9 +152,9 @@ img{display:block}
   font-size:9.5px;font-weight:800;color:var(--rose);background:#FFFDFC;
 }
 .opt .tx{flex:1;min-width:0}
-.opt .t{font-size:14.5px;font-weight:700;letter-spacing:-.4px;color:var(--ink);line-height:1.4}
+.opt .t{display:block;font-size:14.5px;font-weight:700;letter-spacing:-.4px;color:var(--ink);line-height:1.4}
 .opt .e{font-size:9px;letter-spacing:1.4px;color:var(--rose);font-weight:800;margin-left:5px;text-transform:uppercase;white-space:nowrap}
-.opt .d{font-size:11.5px;color:var(--muted);margin-top:3px;line-height:1.5}
+.opt .d{display:block;font-size:11.5px;color:var(--muted);margin-top:3px;line-height:1.5}
 .opt .chk{width:16px;height:16px;flex:0 0 auto;opacity:0;color:var(--wine);font-weight:800;font-size:13px}
 .opt.sel{border-color:var(--wine);background:var(--wine-soft);box-shadow:0 8px 20px rgba(123,45,67,.1)}
 .opt.sel .dot{background:var(--wine);border-color:var(--wine);color:#fff}
@@ -177,7 +177,7 @@ img{display:block}
   margin-top:18px;background:#fff;border:1px solid #F3E7E1;border-radius:22px;overflow:hidden;
   box-shadow:var(--shadow);
 }
-.rec-img{width:100%;height:196px;object-fit:cover;background:#F6EBE6}
+.rec-img{width:100%;height:208px;object-fit:cover;object-position:center 42%;background:#F6EBE6}
 .rec-body{padding:17px 18px 18px}
 .rec-tag{font-size:9.5px;letter-spacing:1.7px;color:var(--rose);font-weight:800}
 .rec-name{font-size:21px;font-weight:800;letter-spacing:-.7px;color:var(--wine-d);margin-top:7px;line-height:1.35}
@@ -242,7 +242,7 @@ img{display:block}
       <span class="brand-mark">J</span>
       <span>
         <span class="brand-en">JINART BEAUTY</span>
-        <span class="brand-ko">지나트뷰티 · 부산 전포동</span>
+        <span class="brand-ko">지나트뷰티</span>
       </span>
     </a>
     <span class="pill">1분 눈매 자가진단</span>
@@ -325,7 +325,7 @@ img{display:block}
     <section id="view-result" class="view" hidden></section>
   </main>
 
-  <footer class="shop">
+  <footer class="shop" id="shopFooter">
     <p class="nm">지나트뷰티<span>JINART BEAUTY</span></p>
     <p>부산 부산진구 동성로 27, 5층<br>10:00 ~ 22:00<br>건물 주차 가능 (만차 시 제일주차장 1시간 지원)</p>
     <div class="lk">
@@ -371,7 +371,7 @@ img{display:block}
     perm: {
       key:"perm", name:"1:1 맞춤 속눈썹펌", en:"Custom Lash Perm",
       desc:"자연 속눈썹을 눈매에 맞는 컬로 올려, 연장 없이 또렷한 눈매로.",
-      time:"약 30–40분", price:"40,000원", priceNote:"네이버 예약에서 시간 확인",
+      time:"약 30–40분", price:"40,000원", priceNote:"네이버 예약에서 결제·시간 확인",
       img:IMG+"lash-perm.jpg", family:"perm"
     },
     lift: {
@@ -413,9 +413,15 @@ img{display:block}
 
   var COND_WHY = {
     none:"특이사항이 없어 가장 기본 설계로 자연스럽게 마무리해요.",
-    hooded:"속쌍꺼풀·무쌍은 눈을 떴을 때 라인이 묻히기 쉬워, 접히는 위치를 피해 두께와 각도를 보정해 설계해요.",
-    droop:"눈꼬리 처짐·비대칭은 꼬리 방향과 컬을 바깥쪽으로 살짝 올려 눈매를 정돈해요.",
-    sensitive:"예민한 눈·첫 시술은 자극을 줄이는 라인과 컬로 시작하고, 시술 전 상담과 패치 테스트로 충분히 확인해요."
+    hooded:{
+      eyeliner:"속쌍꺼풀·무쌍은 눈을 떴을 때 라인이 묻히기 쉬워, 접히는 위치를 피해 두께와 각도를 보정해 설계해요.",
+      perm:"속쌍꺼풀·무쌍은 눈을 떴을 때 속눈썹이 눈꺼풀에 눌리기 쉬워, 눈을 뜬 상태에서 보이는 컬로 올려요."
+    },
+    droop:{
+      eyeliner:"눈꼬리 처짐·비대칭은 꼬리 방향을 바깥쪽으로 살짝 올려 눈매를 정돈해요.",
+      perm:"눈꼬리 처짐·비대칭은 바깥쪽 컬을 살짝 올려 눈매가 처져 보이지 않게 잡아요."
+    },
+    sensitive:"예민한 눈·첫 시술은 자극을 줄이는 방향으로 진행하고, 시술 전 1:1 상담과 패치 테스트로 충분히 확인해요."
   };
 
   /* ---------------- recommendation ---------------- */
@@ -443,10 +449,15 @@ img{display:block}
 
     var main = S[key];
 
+    var condWhy = COND_WHY[condKey];
+    if(condWhy && typeof condWhy === "object"){
+      condWhy = (main.family === "perm") ? condWhy.perm : condWhy.eyeliner;
+    }
+
     var why = [
       "‘" + mood.label + "’를 선택하셨어요 — " + mood.desc + ".",
       "이 무드에는 ‘" + main.name + "’이 가장 잘 어울려요." + (variant ? " " + variant + " 디자인으로 설계해요." : ""),
-      COND_WHY[condKey]
+      condWhy
     ];
 
     var altKeys = (main.family === "eyeliner") ? ["perm","set"] : ["mucosal","tint"];
@@ -637,6 +648,7 @@ img{display:block}
       vHome.hidden = true; vResult.hidden = true; vQuiz.hidden = false;
       vQuiz.innerHTML = quizHTML(step);
       bindQuiz(step);
+      el("shopFooter").hidden = true;
       window.scrollTo(0,0);
       return;
     }
@@ -648,6 +660,7 @@ img{display:block}
       var rec = recommend(moodKey, condKey);
       vHome.hidden = true; vQuiz.hidden = true; vResult.hidden = false;
       vResult.innerHTML = resultHTML(rec, moodKey, condKey);
+      el("shopFooter").hidden = false;
       el("againBtn").addEventListener("click", function(){
         state = {mood:null, cond:null};
         location.hash = "#/test";
@@ -658,6 +671,7 @@ img{display:block}
     }
 
     vQuiz.hidden = true; vResult.hidden = true; vHome.hidden = false;
+    el("shopFooter").hidden = false;
     window.scrollTo(0,0);
   }
 
