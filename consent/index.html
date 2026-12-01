@@ -151,6 +151,7 @@ textarea.input{height:auto;min-height:64px;padding:11px 13px;line-height:1.5;res
 .agree-all{
   display:flex;align-items:center;gap:11px;padding:14px;border-radius:13px;
   background:var(--accent-soft);border:1px solid var(--accent-line);margin-bottom:14px;
+  width:100%;text-align:left;font-family:inherit;color:inherit;
 }
 .check{
   flex:0 0 26px;width:26px;height:26px;border-radius:8px;border:1.6px solid #CBB6A5;
@@ -162,6 +163,7 @@ textarea.input{height:auto;min-height:64px;padding:11px 13px;line-height:1.5;res
 .agree-all .sub{font-size:11.5px;font-weight:500;color:var(--sub);margin-top:1px}
 .consent{
   display:flex;gap:11px;padding:12px 2px;border-top:1px solid #F2EAE3;align-items:flex-start;
+  width:100%;text-align:left;font-family:inherit;color:inherit;
 }
 .consent:first-of-type{border-top:none}
 .consent .check{flex-basis:24px;width:24px;height:24px;border-radius:7px;font-size:13px;margin-top:1px}
@@ -257,7 +259,7 @@ textarea.input{height:auto;min-height:64px;padding:11px 13px;line-height:1.5;res
 .htable{width:100%;border-collapse:collapse;font-size:11.5px}
 .htable th,.htable td{padding:6px 4px;border-bottom:1px solid #F1E9E2;text-align:left;vertical-align:top}
 .htable thead th{color:var(--mute);font-weight:600;font-size:10.5px;border-bottom:1px solid var(--line)}
-.htable td.n{color:var(--mute);width:20px;font-weight:600}
+.htable td.n{color:var(--mute);width:20px;font-weight:600;white-space:nowrap}
 .htable td.a{width:42px;white-space:nowrap;font-weight:700}
 .htable td.a.y{color:var(--red)}
 .htable td.a.n{color:#7A8A80}
@@ -380,7 +382,7 @@ textarea.input{height:auto;min-height:64px;padding:11px 13px;line-height:1.5;res
   .kv th,.kv td,.htable th,.htable td{padding:3.5px 3px;border-color:#dddddd}
   .kv th{font-size:8.4pt;color:#555}
   .htable thead th{font-size:8pt}
-  .htable td.n{width:14px}
+  .htable td.n{width:20px;white-space:nowrap}
   .htable td.a{width:34px;font-size:8.6pt}
   .htable .ans-d{font-size:8.2pt}
   .htable tr{break-inside:avoid}
@@ -617,6 +619,9 @@ function summaryLine(rec){
 function render(){
   printBtn.hidden = (state.view !== "detail");
   tabbar.hidden = (state.view === "detail");
+  document.title = (state.view === "detail" && getSelected())
+    ? "문신행위 동의서_"+getSelected().name+"_"+getSelected().docNo
+    : "지나트뷰티 전자동의서";
   document.getElementById("topSpacer").hidden = (state.view === "detail");
   if(state.view==="detail") printBtn.hidden = false;
 
@@ -783,15 +788,15 @@ function step3HTML(){
   var h = '<div class="view">'
     + '<section class="card">'
       + '<h2 class="card-title">[서식 제1호] 문신행위 동의서 <span class="tag">5개 항목</span></h2>'
-      + '<div class="agree-all" id="agreeAll">'
+      + '<button type="button" class="agree-all" id="agreeAll">'
         + '<span class="check'+(all?" on":"")+'" id="agreeAllCheck">'+(all?"✓":"")+'</span>'
         + '<span><span class="txt">전체 동의</span><span class="sub">아래 5개 항목에 모두 동의합니다</span></span>'
-      + '</div>'
+      + '</button>'
       + CONSENTS.map(function(t,i){
-          return '<div class="consent" data-ci="'+i+'">'
+          return '<button type="button" class="consent" data-ci="'+i+'">'
             + '<span class="check'+(draft.consents[i]?" on":"")+'">'+(draft.consents[i]?"✓":"")+'</span>'
             + '<span class="ctext"><b>'+(i+1)+'.</b> '+esc(t)+'</span>'
-          + '</div>';
+          + '</button>';
         }).join("")
       + '<div class="note">※ 이용자는 문신행위 동의서 사본 발급을 요청할 수 있으며, 시술자는 정당한 사유 없이 이를 거부할 수 없습니다. (문신사법 제19조 기준)</div>'
     + '</section></div>';
@@ -1321,7 +1326,7 @@ function detailHTML(rec){
     + '</div></div>';
 
   /* 별짐 — 건강상태 확인서 (인쇄 시 다음 장) */
-  h += '<div class="sec page-break"><h4>별짐 · 이용자 건강상태 확인서<span class="k">[서식 제4호]</span></h4>'
+  h += '<div class="sec page-break"><h4>별첨 · 이용자 건강상태 확인서<span class="k">[서식 제4호]</span></h4>'
     + '<table class="htable"><thead><tr><th>#</th><th>질문</th><th>답</th></tr></thead><tbody>';
   HEALTH_QS.forEach(function(q,i){
     var a = (rec.health && rec.health[q.id]) || {};
