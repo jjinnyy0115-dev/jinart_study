@@ -695,7 +695,7 @@ function chipsHTML(group, options, current, extraAttr){
   var h = '<div class="chips" data-group="'+group+'">';
   options.forEach(function(o){
     h += '<button type="button" class="chip'+(current===o?" on":"")+'" data-val="'+esc(o)+'"'+(extraAttr||"")+'>'
-      + '<span class="tick" aria-hidden="true">✓</span>'+esc(o)+'</button>';
+      + '<span class="tick" aria-hidden="true">✓</span><span>'+esc(o)+'</span></button>';
   });
   return h+'</div>';
 }
@@ -712,7 +712,7 @@ function step1HTML(){
     + '<div class="field"><span class="flabel">성별</span>'
       + '<div class="chips" data-group="gender">'
       + ["여","남","선택 안 함"].map(function(g){
-          return '<button type="button" class="chip'+(draft.gender===g?" on":"")+'" data-val="'+g+'"><span class="tick" aria-hidden="true">✓</span>'+g+'</button>';
+          return '<button type="button" class="chip'+(draft.gender===g?" on":"")+'" data-val="'+g+'"><span class="tick" aria-hidden="true">✓</span><span>'+g+'</span></button>';
         }).join("")
       + '</div></div>'
     + fieldHTML({id:"f_addr",model:"address",label:"주소",opt:true,placeholder:"시·군·구 이하 주소",autocomplete:"street-address"})
