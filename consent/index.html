@@ -26,7 +26,7 @@ body{
   font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic",sans-serif;
   font-size:15px; line-height:1.5;
   -webkit-text-size-adjust:100%;
-  overflow-wrap:anywhere;
+  overflow-wrap:break-word; word-break:keep-all;
 }
 button{font-family:inherit;font-size:inherit;color:inherit;background:none;border:none;padding:0;cursor:pointer}
 input,textarea,select{font-family:inherit;font-size:16px;color:var(--ink)}
@@ -256,14 +256,14 @@ textarea.input{height:auto;min-height:64px;padding:11px 13px;line-height:1.5;res
 .kv th{color:var(--mute);font-weight:600;width:34%;font-size:11.5px}
 .kv td{color:#2C2420;font-weight:600}
 .kv tr:last-child th,.kv tr:last-child td{border-bottom:none}
-.htable{width:100%;border-collapse:collapse;font-size:11.5px}
+.htable{width:100%;border-collapse:collapse;font-size:12px}
 .htable th,.htable td{padding:6px 4px;border-bottom:1px solid #F1E9E2;text-align:left;vertical-align:top}
 .htable thead th{color:var(--mute);font-weight:600;font-size:10.5px;border-bottom:1px solid var(--line)}
 .htable td.n{color:var(--mute);width:20px;font-weight:600;white-space:nowrap}
 .htable td.a{width:42px;white-space:nowrap;font-weight:700}
 .htable td.a.y{color:var(--red)}
 .htable td.a.n{color:#7A8A80}
-.htable .ans-d{font-size:10.5px;color:var(--sub);font-weight:500;margin-top:2px;line-height:1.45}
+.htable .ans-d{font-size:11px;color:var(--sub);font-weight:500;margin-top:2px;line-height:1.45}
 .htable .grp td{
   background:#FAF5F0;color:#8B766B;font-size:10.5px;font-weight:700;letter-spacing:.02em;
   padding:5px 6px;border-bottom:1px solid var(--line);
@@ -695,7 +695,7 @@ function chipsHTML(group, options, current, extraAttr){
   var h = '<div class="chips" data-group="'+group+'">';
   options.forEach(function(o){
     h += '<button type="button" class="chip'+(current===o?" on":"")+'" data-val="'+esc(o)+'"'+(extraAttr||"")+'>'
-      + '<span class="tick">✓</span>'+esc(o)+'</button>';
+      + '<span class="tick" aria-hidden="true">✓</span>'+esc(o)+'</button>';
   });
   return h+'</div>';
 }
@@ -712,7 +712,7 @@ function step1HTML(){
     + '<div class="field"><span class="flabel">성별</span>'
       + '<div class="chips" data-group="gender">'
       + ["여","남","선택 안 함"].map(function(g){
-          return '<button type="button" class="chip'+(draft.gender===g?" on":"")+'" data-val="'+g+'"><span class="tick">✓</span>'+g+'</button>';
+          return '<button type="button" class="chip'+(draft.gender===g?" on":"")+'" data-val="'+g+'"><span class="tick" aria-hidden="true">✓</span>'+g+'</button>';
         }).join("")
       + '</div></div>'
     + fieldHTML({id:"f_addr",model:"address",label:"주소",opt:true,placeholder:"시·군·구 이하 주소",autocomplete:"street-address"})
@@ -1263,12 +1263,6 @@ function detailHTML(rec){
   var signed = fmtDateTime(rec.signedAt || rec.createdAt);
   var h = '<div class="view detail-view">';
 
-  /* 액션 (인쇄 안 됨) */
-  h += '<div class="action-row no-print">'
-    + '<button class="btn ghost" id="copySummary">요약 복사</button>'
-    + '<button class="btn primary" id="doPrint">인쇄 / PDF 저장</button>'
-    + '</div>';
-
   h += '<div class="detail-top">'
     + '<h2>문신행위 동의서</h2>'
     + '<p>제출된 동의서는 수정 잠금 상태입니다.</p>'
@@ -1277,6 +1271,12 @@ function detailHTML(rec){
       + '<span class="badge std">표준 서식</span>'
       + '<span class="badge sign">서명 '+signed+'</span>'
     + '</div></div>';
+
+  /* 액션 (인쇄 안 됨) */
+  h += '<div class="action-row no-print">'
+    + '<button class="btn ghost" id="copySummary">요약 복사</button>'
+    + '<button class="btn primary" id="doPrint">인쇄 / PDF 저장</button>'
+    + '</div>';
 
   h += '<div class="doc-card"><div class="doc-inner">'
     + '<div class="doc-head">'
