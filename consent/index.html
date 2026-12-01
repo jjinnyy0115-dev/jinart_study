@@ -95,7 +95,7 @@ h1,h2,h3,p{margin:0}
 .field:last-child{margin-bottom:0}
 .flabel{display:block;font-size:12.5px;font-weight:600;color:var(--sub);margin-bottom:6px;letter-spacing:-.01em}
 .flabel em{font-style:normal;color:var(--accent);margin-left:1px}
-.flabel .opt{color:var(--mute);font-weight:500;margin-left:3px}
+.flabel-opt{color:var(--mute);font-weight:500;margin-left:3px}
 .input{
   width:100%;height:48px;border:1px solid var(--line-2);border-radius:12px;
   background:#fff;padding:0 13px;font-size:16px;appearance:none;
@@ -676,12 +676,13 @@ function fieldHTML(opts){
   var input = '<input class="input" id="'+id+'" data-model="'+model+'" type="'+(opts.type||"text")+'"'
     + (opts.inputmode?' inputmode="'+opts.inputmode+'"':'')
     + (opts.max?' max="'+opts.max+'"':'')
+    + (opts.maxlen?' maxlength="'+opts.maxlen+'"':'')
     + (opts.placeholder?' placeholder="'+esc(opts.placeholder)+'"':'')
     + ' value="'+esc(val)+'"'
     + (opts.autocomplete?' autocomplete="'+opts.autocomplete+'"':'')
     + '>';
   return '<label class="field" for="'+id+'"><span class="flabel">'+opts.label
-    + (opts.req?' <em>*</em>':'') + (opts.opt?'<span class="opt">선택</span>':'')
+    + (opts.req?' <em>*</em>':'') + (opts.opt?'<span class="flabel-opt">선택</span>':'')
     + '</span>'+input+'</label>';
 }
 
@@ -700,7 +701,7 @@ function step1HTML(){
     + '<h2 class="card-title">이용자 정보 <span class="tag">필수</span></h2>'
     + fieldHTML({id:"f_name",model:"name",label:"성명",req:true,placeholder:"홍길동",autocomplete:"name"})
     + '<div class="grid2">'
-      + fieldHTML({id:"f_birth",model:"birth",label:"생년월일",req:true,type:"date",max:todayISO()})
+      + fieldHTML({id:"f_birth",model:"birth",label:"생년월일",req:true,inputmode:"numeric",placeholder:"19950312",maxlen:10})
       + fieldHTML({id:"f_phone",model:"phone",label:"연락처",req:true,type:"tel",inputmode:"tel",placeholder:"010-0000-0000",autocomplete:"tel"})
     + '</div>'
     + '<div class="field"><span class="flabel">성별</span>'
@@ -911,6 +912,15 @@ document.addEventListener("input", function(e){
     draft[el.dataset.model] = el.value;
     el.classList.remove("err");
     saveDraft();
+    if(el.id === "f_birth"){
+      var dg = el.value.replace(/[^0-9]/g,"").slice(0,8);
+      var pretty = dg;
+      if(dg.length > 4) pretty = dg.slice(0,4)+"-"+dg.slice(4);
+      if(dg.length > 6) pretty = dg.slice(0,4)+"-"+dg.slice(4,6)+"-"+dg.slice(6);
+      el.value = pretty;
+      draft.birth = pretty;
+      saveDraft();
+    }
     if(state.step===4 && el.dataset.model==="clinician") return;
   }
   if(el.dataset.detail){
@@ -1051,7 +1061,15 @@ function markErr(id){
 function onNext(){
   if(state.step===1){
     if(!draft.name.trim()){ markErr("f_name"); toast("성명을 입력해 주세요"); return; }
-    if(!draft.birth){ markErr("f_birth"); toast("생년월일을 선택해 주세요"); return; }
+    var bd = (draft.birth||"").replace(/[^0-9]/g,"");
+    if(bd.length !== 8){ markErr("f_birth"); toast("생년월일 8자리를 입력해 주세요 (예: 19950312)"); return; }
+    var by=parseInt(bd.slice(0,4),10), bm=parseInt(bd.slice(4,6),10), bday=parseInt(bd.slice(6,8),10);
+    var btest = new Date(by, bm-1, bday);
+    if(btest.getFullYear()!==by || btest.getMonth()!==bm-1 || btest.getDate()!==bday || by<1900 || btest>new Date()){
+      markErr("f_birth"); toast("생년월일을 확인해 주세요"); return;
+    }
+    draft.birth = bd.slice(0,4)+"-"+bd.slice(4,6)+"-"+bd.slice(6,8);
+    saveDraft();
     if(!draft.phone.trim()){ markErr("f_phone"); toast("연락처를 입력해 주세요"); return; }
     if(!draft.date){ markErr("f_date"); toast("시술 예정일을 선택해 주세요"); return; }
     if(!draft.area){ toast("시술 부위를 선택해 주세요"); return; }
@@ -1106,7 +1124,8 @@ function submitRecord(){
     createdAt: now.toISOString(),
     signedAt: now.toISOString(),
     name: draft.name.trim(),
-    birth: draft.birth,
+    var bd2 = (draft.birth||"").replace(/[^0-9]/g,"");
+    birth: bd2.length===8 ? (bd2.slice(0,4)+"-"+bd2.slice(4,6)+"-"+bd2.slice(6,8)) : draft.birth,
     phone: draft.phone.trim(),
     gender: draft.gender,
     address: draft.address.trim(),
